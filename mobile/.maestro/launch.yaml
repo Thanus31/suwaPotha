@@ -1,0 +1,4 @@
+appId: lk.suwapotha.app
+---
+- launchApp
+- assertVisible: 'Today|අද|இன்று'

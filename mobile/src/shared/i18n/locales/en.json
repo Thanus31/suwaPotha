@@ -1,0 +1,12 @@
+{
+  "common": {
+    "tabs": {
+      "today": "Today",
+      "medicines": "Medicines",
+      "records": "Records",
+      "family": "Family"
+    },
+    "empty": "Nothing here yet",
+    "startupError": "Your records could not be opened. Close the app and open it again."
+  }
+}

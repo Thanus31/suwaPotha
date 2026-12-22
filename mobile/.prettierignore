@@ -1,0 +1,8 @@
+.expo
+dist
+pnpm-lock.yaml
+expo-env.d.ts
+src/shared/api/generated.ts
+src/shared/db/migrations
+assets
+AGENTS.md

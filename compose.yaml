@@ -1,0 +1,65 @@
+# Local development only. Credentials here are throwaway values, never reuse them.
+name: suwapotha
+
+x-api: &api
+  image: suwapotha-api:dev
+  build: ./infra/php
+  volumes:
+    - ./api:/var/www/api
+    # Kept in a Docker volume: thousands of small files are slow over a Windows mount.
+    - vendor:/var/www/api/vendor
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  api:
+    <<: *api
+    ports: ["8000:8000"]
+
+  horizon:
+    <<: *api
+    command: php artisan horizon
+    stop_signal: SIGTERM
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: suwapotha
+      POSTGRES_USER: suwapotha
+      POSTGRES_PASSWORD: local-only
+    # 54320, so it can run beside another project's Postgres on 5432.
+    ports: ["127.0.0.1:54320:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -U suwapotha -d suwapotha
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: redis-cli ping
+      interval: 2s
+      retries: 30
+
+  # S3-compatible private storage. A bucket is a directory under /data.
+  storage:
+    image: versity/versitygw:v1.12.0
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /data/suwapotha-documents && exec versitygw posix /data"]
+    environment:
+      ROOT_ACCESS_KEY: suwapotha
+      ROOT_SECRET_KEY: local-only-secret
+    ports: ["127.0.0.1:7070:7070"]
+    volumes: ["storage:/data"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025"]
+
+volumes:
+  postgres:
+  storage:
+  vendor:

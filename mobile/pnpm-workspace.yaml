@@ -1,0 +1,7 @@
+nodeLinker: hoisted
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': false
+overrides:
+  # Works with TypeScript 6 (Expo SDK 58 default); its peer range has not caught up.
+  'openapi-typescript>typescript:peer': '^6'
