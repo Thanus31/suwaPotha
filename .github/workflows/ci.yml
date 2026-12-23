@@ -46,7 +46,12 @@ jobs:
       - run: composer test
       - run: composer audit
       - name: OpenAPI document is up to date
-        run: composer openapi && git diff --exit-code openapi.json
+        env:
+          DB_DATABASE: suwapotha_test
+        run: |
+          php artisan migrate --force
+          composer openapi
+          git diff --exit-code openapi.json
 
   mobile:
     runs-on: ubuntu-latest
