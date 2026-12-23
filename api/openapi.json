@@ -28,10 +28,15 @@
                                         "status": {
                                             "type": "string",
                                             "const": "ok"
+                                        },
+                                        "app": {
+                                            "type": "string",
+                                            "const": "SuwaPotha"
                                         }
                                     },
                                     "required": [
-                                        "status"
+                                        "status",
+                                        "app"
                                     ]
                                 }
                             }
