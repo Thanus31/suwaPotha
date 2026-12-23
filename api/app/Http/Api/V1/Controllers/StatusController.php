@@ -13,6 +13,6 @@ final class StatusController
      */
     public function __invoke(): JsonResponse
     {
-        return new JsonResponse(['status' => 'ok']);
+        return new JsonResponse(['status' => 'ok', 'app' => 'SuwaPotha']);
     }
 }

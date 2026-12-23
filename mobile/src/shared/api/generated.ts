@@ -50,6 +50,8 @@ export interface operations {
                     "application/json": {
                         /** @constant */
                         status: "ok";
+                        /** @constant */
+                        app: "SuwaPotha";
                     };
                 };
             };
