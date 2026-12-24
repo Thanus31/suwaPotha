@@ -7,6 +7,17 @@
       "family": "Family"
     },
     "empty": "Nothing here yet",
-    "startupError": "Your records could not be opened. Close the app and open it again."
+    "startupError": "Your records could not be opened. Close the app and open it again.",
+    "signIn": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "wrong": "The email or password is wrong.",
+      "offline": "Could not connect. Check your internet and try again."
+    },
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password"
+    }
   }
 }
